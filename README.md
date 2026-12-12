@@ -41,13 +41,14 @@ Query Router
 | **Environment** | Google Colab / Local Jupyter |
 
 ## Evaluation Results
-Tested on a hand-labeled set of 10 questions covering numeric extraction, sub-component queries, conceptual reasoning, and negative/missing information queries:
-* **Recall@4:** 1.0
-* **End-to-end accuracy:** 80%
-* **Avg latency (GPU):** 2.1 seconds
-* **Hallucinations on financial data:** 0
+**Current notebook (re-run Dec 2026, outputs saved):** 4-question smoke test (2 numeric, 1 pay-slip lookup, 1 open-ended)
+* **End-to-end accuracy:** 4/4
+* **Recall@4:** 1.0 · **MRR:** 0.83
+* Numeric answers came from structured extraction in under 0.1 s; the open-ended question went to the LLM and took ~375 s on this run (the model fell back to CPU in that Colab session).
 
-> **Note:** The 20% miss rate is on broad conceptual queries — a known limitation of the current chunk retrieval strategy without a cross-encoder reranker.
+**Earlier, larger eval (March 2026 version, 10 hand-labeled questions on one sample document set):** 8/10 overall. All 8 numeric/payment questions were correct; both broad conceptual questions missed. Recall@4 1.0, ~2.1 s average on GPU.
+
+> **Limitations:** Both evals are small and use one sample document set. The 10-question eval used a fixed Lender Fee Sheet filter, so it measured extraction and retrieval, not the query router. Next step is a larger eval set across document types that exercises routing.
 
 ## How to Run
 1. Download the Mistral 7B GGUF model:
